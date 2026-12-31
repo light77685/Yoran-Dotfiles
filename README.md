@@ -8,7 +8,7 @@ My custom made dotfiles using claude and some programming skills!
 Dir should look somewhat like this :-
 
  .config
- | hypr
+ | hypr \n
  | > hyprland.lua
  | quickshell
  |  > shell.qml
