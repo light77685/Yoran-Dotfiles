@@ -1,0 +1,44 @@
+// Waybar config for Hyprland
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 0,
+    "modules-left": ["custom/listener", "custom/ws#w1", "custom/ws#w2", "custom/ws#w3", "custom/ws#w4", "custom/ws#w5", "custom/ws#w6", "custom/ws#w7", "custom/ws#w8", "custom/ws#w9", "custom/media"],
+    "modules-center": ["clock"],
+    "modules-right": ["tray", "network", "cpu", "memory", "pulseaudio", "battery", "custom/settings"],
+    "custom/listener": {"exec": "~/.config/waybar/scripts/hub.py listen", "format": "{}", "restart-interval": 5},
+    "custom/ws#w1": {"exec": "~/.config/waybar/scripts/hub.py ws 1", "return-type": "json", "interval": "once", "signal": 8, "on-click": "~/.config/waybar/scripts/hub.py click 1", "on-click-right": "~/.config/waybar/scripts/hub.py media 1"},
+    "custom/ws#w2": {"exec": "~/.config/waybar/scripts/hub.py ws 2", "return-type": "json", "interval": "once", "signal": 8, "on-click": "~/.config/waybar/scripts/hub.py click 2", "on-click-right": "~/.config/waybar/scripts/hub.py media 2"},
+    "custom/ws#w3": {"exec": "~/.config/waybar/scripts/hub.py ws 3", "return-type": "json", "interval": "once", "signal": 8, "on-click": "~/.config/waybar/scripts/hub.py click 3", "on-click-right": "~/.config/waybar/scripts/hub.py media 3"},
+    "custom/ws#w4": {"exec": "~/.config/waybar/scripts/hub.py ws 4", "return-type": "json", "interval": "once", "signal": 8, "on-click": "~/.config/waybar/scripts/hub.py click 4", "on-click-right": "~/.config/waybar/scripts/hub.py media 4"},
+    "custom/ws#w5": {"exec": "~/.config/waybar/scripts/hub.py ws 5", "return-type": "json", "interval": "once", "signal": 8, "on-click": "~/.config/waybar/scripts/hub.py click 5", "on-click-right": "~/.config/waybar/scripts/hub.py media 5"},
+    "custom/ws#w6": {"exec": "~/.config/waybar/scripts/hub.py ws 6", "return-type": "json", "interval": "once", "signal": 8, "on-click": "~/.config/waybar/scripts/hub.py click 6", "on-click-right": "~/.config/waybar/scripts/hub.py media 6"},
+    "custom/ws#w7": {"exec": "~/.config/waybar/scripts/hub.py ws 7", "return-type": "json", "interval": "once", "signal": 8, "on-click": "~/.config/waybar/scripts/hub.py click 7", "on-click-right": "~/.config/waybar/scripts/hub.py media 7"},
+    "custom/ws#w8": {"exec": "~/.config/waybar/scripts/hub.py ws 8", "return-type": "json", "interval": "once", "signal": 8, "on-click": "~/.config/waybar/scripts/hub.py click 8", "on-click-right": "~/.config/waybar/scripts/hub.py media 8"},
+    "custom/ws#w9": {"exec": "~/.config/waybar/scripts/hub.py ws 9", "return-type": "json", "interval": "once", "signal": 8, "on-click": "~/.config/waybar/scripts/hub.py click 9", "on-click-right": "~/.config/waybar/scripts/hub.py media 9"},
+    "custom/media": {"exec": "~/.config/waybar/scripts/hub.py nowplaying", "return-type": "json", "interval": "once", "signal": 8, "on-click": "~/.config/waybar/scripts/hub.py media", "on-click-middle": "playerctl play-pause", "on-scroll-up": "playerctl next", "on-scroll-down": "playerctl previous"},
+    "custom/settings": {"format": "⚙", "tooltip": false, "on-click": "~/.config/waybar/scripts/hub.py settings"},
+    "clock": {"format": "{:%a %d %b %H:%M}", "tooltip-format": "<tt>{calendar}</tt>"},
+    "tray": {"spacing": 8},
+    "network": {"format-wifi": "Wifi {signalStrength}%", "format-ethernet": "LAN", "format-disconnected": "Offline", "tooltip-format": "{ifname}: {ipaddr}"},
+    "cpu": {"format": "CPU {usage}%", "interval": 3},
+    "memory": {"format": "RAM {percentage}%", "interval": 5},
+    "pulseaudio": {
+      "format": "{icon} {volume}%",
+      "format-muted": "   Muted",
+      "format-icons": {
+        "headphone": "",
+        "hands-free": "",
+        "headset": "",
+        "phone": "",
+        "portable": "",
+        "car": "",
+        "default": ["", " ", "  "]
+      },
+      "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+      "on-click-right": "pavucontrol",
+      "scroll-step": 5
+    },
+    "battery": {"format": "Bat {capacity}%", "format-charging": "Chg {capacity}%", "states": {"warning": 30, "critical": 15}}
+}

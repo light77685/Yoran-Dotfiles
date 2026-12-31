@@ -1,0 +1,54 @@
+/* Edit these colours. Set pill alpha to 0 for text only. */
+@define-color pill    rgba(24, 28, 40, 0.70);
+@define-color hover   rgba(65, 75, 95, 0.90);
+@define-color fg      #ffffff;
+@define-color muted   #a0a8b8;
+@define-color accent  #33aaff;
+@define-color success #32d296;
+@define-color warning #ffbb55;
+@define-color danger  #ff5555;
+
+* {
+    font-family: Terminus, "Terminess Nerd Font", monospace;
+    font-size: 12px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar { background: transparent; color: @fg; }
+
+#custom-ws, #custom-media, #custom-settings, #clock, #tray,
+#network, #cpu, #memory, #pulseaudio, #battery {
+    background-color: @pill;
+    color: @fg;
+    padding: 0 10px;
+    margin: 3px;
+    border-radius: 5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    transition: background-color 150ms ease;
+}
+#clock {
+    font-size:15px;
+    min-width: 500px;
+    border-radius: 0px;
+}
+#custom-ws:hover, #custom-media:hover, #custom-settings:hover, #clock:hover,
+#network:hover, #cpu:hover, #memory:hover, #pulseaudio:hover, #battery:hover {
+    background-color: @hover;
+}
+
+/* Workspaces */
+#custom-ws { color: @muted; padding: 0 12px; margin: 3px 2px; }
+#custom-ws.media { color: @success; }
+#custom-ws.active { background-color: @accent; color: #101218; text-shadow: none; }
+
+#custom-media { color: @success; }
+#custom-media.paused { color: @muted; }
+#custom-settings { color: @accent; font-size: 15px; }
+#clock { color: @accent; font-weight: bold; }
+#pulseaudio.muted { color: @muted; }
+#battery.charging, #battery.plugged { color: @success; }
+#battery.warning:not(.charging) { color: @warning; }
+#battery.critical:not(.charging), #network.disconnected { color: @danger; }
+#tray > .needs-attention { background-color: @danger; }
