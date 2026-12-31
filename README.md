@@ -7,13 +7,13 @@ My custom made dotfiles using claude and some programming skills!
 
 Dir should look somewhat like this :-
 
->.config
- > hypr
-   > hyprland.lua
- > quickshell
-   > shell.qml
- > waybar
-   > scripts
-   > config.jsonc
-   > hyprland-snippet.lua
-   > style.css
+ .config
+ | hypr
+ | > hyprland.lua
+ | quickshell
+ |  > shell.qml
+ | waybar
+ | > scripts
+ | > config.jsonc
+ | > hyprland-snippet.lua
+ | > style.css
